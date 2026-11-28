@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite databases (including WAL files)
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Logs and runtime files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopWave - Discover premium products at unbeatable prices. Electronics, Fashion, Home, Sports & Beauty.">
+  <title>ShopWave - Premium E-Commerce Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" role="alert" aria-live="polite"></div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#/" class="nav-logo" id="nav-logo-link">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">ShopWave</span>
+      </a>
+
+      <div class="nav-search-wrap">
+        <form id="search-form" class="nav-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search products..." autocomplete="off">
+          <button type="submit" class="search-btn">Search</button>
+        </form>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#/products" class="nav-link" id="nav-products">Shop</a>
+        <a href="#/cart" class="nav-cart" id="nav-cart-link" title="Cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+        <div class="nav-user" id="nav-user">
+          <button class="btn-nav-auth" id="nav-login-btn">Login</button>
+          <a href="#/register" class="btn-nav-register" id="nav-register-btn">Sign Up</a>
+        </div>
+        <div class="nav-user-menu" id="nav-user-menu" style="display:none">
+          <button class="user-avatar-btn" id="user-avatar-btn">
+            <span class="user-initial" id="user-initial">U</span>
+            <span id="user-name-nav">User</span>
+            <span>▾</span>
+          </button>
+          <div class="user-dropdown" id="user-dropdown">
+            <a href="#/orders" class="dropdown-item">📦 My Orders</a>
+            <a href="#/admin" class="dropdown-item admin-only" id="admin-link" style="display:none">⚙️ Admin Dashboard</a>
+            <button class="dropdown-item logout-btn" id="logout-btn">🚪 Logout</button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="mobile-search" id="mobile-search">
+      <form id="mobile-search-form" class="nav-search mobile">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="mobile-search-input" placeholder="Search products...">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <main id="app-content">
+    <!-- Rendered by JS router -->
+  </main>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-sidebar-header">
+      <h2>Shopping Cart</h2>
+      <button class="close-cart-btn" id="close-cart-btn">✕</button>
+    </div>
+    <div class="cart-sidebar-body" id="cart-sidebar-body">
+      <div class="cart-empty" id="cart-empty-state">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your cart is empty</p>
+        <a href="#/products" class="btn btn-primary">Start Shopping</a>
+      </div>
+      <div id="cart-items-list"></div>
+    </div>
+    <div class="cart-sidebar-footer" id="cart-footer" style="display:none">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <span id="cart-sidebar-total">$0.00</span>
+      </div>
+      <p class="cart-note">Shipping & taxes calculated at checkout</p>
+      <a href="#/checkout" class="btn btn-primary btn-full" id="checkout-btn">Proceed to Checkout</a>
+      <a href="#/cart" class="btn btn-outline btn-full">View Full Cart</a>
+    </div>
+  </aside>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="page-loader">
+    <div class="loader-content">
+      <div class="loader-logo">⚡</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#/" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">ShopWave</span>
+        </a>
+        <p class="footer-tagline">Your premium destination for curated tech, fashion, home, sports, and beauty products.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Twitter" title="Twitter">𝕏</a>
+          <a href="#" class="social-btn" aria-label="Instagram" title="Instagram">📷</a>
+          <a href="#" class="social-btn" aria-label="Facebook" title="Facebook">f</a>
+          <a href="#" class="social-btn" aria-label="YouTube" title="YouTube">▶</a>
+        </div>
+      </div>
+
+      <div class="footer-links-group">
+        <h4 class="footer-heading">Shop</h4>
+        <ul class="footer-links">
+          <li><a href="#/products">All Products</a></li>
+          <li><a href="#/products?category=electronics">Electronics</a></li>
+          <li><a href="#/products?category=fashion">Fashion</a></li>
+          <li><a href="#/products?category=home-living">Home &amp; Living</a></li>
+          <li><a href="#/products?category=sports">Sports</a></li>
+          <li><a href="#/products?category=beauty">Beauty</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4 class="footer-heading">Account</h4>
+        <ul class="footer-links">
+          <li><a href="#/login">Sign In</a></li>
+          <li><a href="#/register">Create Account</a></li>
+          <li><a href="#/orders">My Orders</a></li>
+          <li><a href="#/cart">Shopping Cart</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4 class="footer-heading">Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>&copy; 2026 ShopWave. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Settings</a>
+        </div>
+        <div class="footer-payment-icons">
+          <span title="Visa" class="payment-icon">VISA</span>
+          <span title="Mastercard" class="payment-icon">MC</span>
+          <span title="PayPal" class="payment-icon">PP</span>
+          <span title="Apple Pay" class="payment-icon">AP</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script>
+    window.pages = {};
+  </script>
+  <script src="js/components/toast.js"></script>
+  <script src="js/components/modal.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/products.js"></script>
+  <script src="js/pages/product.js"></script>
+  <script src="js/pages/cart.js"></script>
+  <script src="js/pages/checkout.js"></script>
+  <script src="js/pages/orders.js"></script>
+  <script src="js/pages/auth.js"></script>
+  <script src="js/pages/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
